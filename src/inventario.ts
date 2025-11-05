@@ -1,4 +1,5 @@
-// 1. Modelado de Datos
+// Modelado de datos
+
 export type Categoria = 'Electrónica' | 'Alimentos' | 'Textil';
 
 export interface Producto {
@@ -17,11 +18,8 @@ export interface ReporteProducto {
   estado: EstadoInventario;
 }
 
-// 2. Tipado Estricto de Funciones
+// Funciones estrictamente tipadas
 
-/**
- * Analiza el nivel de stock de un producto y le asigna un EstadoInventario.
- */
 export function clasificarInventario(producto: Producto): ReporteProducto {
   let estado: EstadoInventario;
   if (producto.stock === 0) {
@@ -34,9 +32,6 @@ export function clasificarInventario(producto: Producto): ReporteProducto {
   return { producto, estado };
 }
 
-/**
- * Actualiza el stock de un producto (sin mutar el objeto original).
- */
 export function agregarStock(producto: Producto, cantidad: number): Producto {
   return {
     ...producto,
@@ -44,9 +39,6 @@ export function agregarStock(producto: Producto, cantidad: number): Producto {
   };
 }
 
-/**
- * Calcula el valor total de inventario para una categoría específica.
- */
 export function totalizarPorCategoria(
   inventario: Producto[],
   categoria: Categoria
